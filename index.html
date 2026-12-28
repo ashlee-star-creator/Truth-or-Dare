@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110c17">
+  <title>Zwischen uns – Wahrheit oder Pflicht</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><a href="#start" class="brand"><span class="brand-icon">✦</span> ZWISCHEN <span>UNS</span></a><span class="age-badge">18+</span></header>
+    <main>
+      <section id="start" class="page">
+        <div class="hero">
+          <div class="eyebrow"><span></span> ZEIT FÜR ECHTE NÄHE</div>
+          <h1>Ein Spiel.<br><em>Unendlich</em><br>viele Momente.</h1>
+          <p>Für neugierige Fragen, mutige Challenges und alles, was dazwischen liegt.</p>
+          <button class="primary wide" data-draw="zufall">Spiel starten <span>↗</span></button>
+          <div class="hero-note">✦ &nbsp; DEIN SPIEL. DEINE REGELN.</div>
+        </div>
+        <div class="section-heading"><div><div class="overline">WÄHLE DEINEN MOMENT</div><h2>Worauf hast du Lust?</h2></div></div>
+        <div class="choice-grid">
+          <button class="choice truth" data-draw="wahrheit"><span class="choice-icon">✧</span><strong>Wahrheit</strong><small>Für ehrliche Antworten</small><span class="arrow">↗</span></button>
+          <button class="choice dare" data-draw="pflicht"><span class="choice-icon">♡</span><strong>Pflicht</strong><small>Für kleine Mutproben</small><span class="arrow">↗</span></button>
+          <button class="choice random" data-draw="zufall"><span class="choice-icon">✳</span><strong>Zufall</strong><small>Lass dich überraschen</small><span class="arrow">↗</span></button>
+          <button class="choice action" data-draw="action"><span class="choice-icon">✦</span><strong>Action Mode</strong><small>Gemeinsam in Bewegung</small><span class="arrow">↗</span></button>
+        </div>
+        <a class="settings-link" href="#einstellungen"><span>☷</span><span><strong>Dein Spiel, deine Wahl</strong><small>Kategorien, Level &amp; Mitspielende</small></span><b>→</b></a>
+        <div class="consent"><span>♡</span><p><strong>Immer nur mit Einverständnis.</strong><br>Alles ist freiwillig. Grenzen gelten jederzeit und jede Aufgabe darf übersprungen werden.</p></div>
+      </section>
+
+      <section id="spiel" class="page" hidden>
+        <div class="page-header"><div class="overline">EUER MOMENT</div><h1>Los geht’s<span class="accent">.</span></h1><p>Nur das, womit ihr euch alle wohlfühlt.</p></div>
+        <div class="game-card">
+          <div class="card-top"><span id="task-category" class="pill">BEREIT?</span><button id="favorite" class="icon-button" aria-label="Als Favorit markieren" aria-pressed="false">♡</button></div>
+          <div id="task-player" class="player-label"></div>
+          <h2 id="task-title">Euer nächster Moment wartet.</h2>
+          <p id="task-description">Wähle eine Spielart und entdecke eine Aufgabe.</p>
+          <div id="task-meta" class="task-meta"></div>
+        </div>
+        <div id="game-status" class="notice" role="status" aria-live="polite"></div>
+        <div class="game-actions"><button id="next" class="primary wide">Nächste Aufgabe <span>→</span></button><button id="skip" class="secondary wide">Überspringen ↗</button></div>
+        <div class="inline-actions"><button id="pause" class="text-button">Ⅱ &nbsp; Pausieren</button><button id="end" class="text-button">Spiel beenden</button></div>
+        <div class="consent"><span>♡</span><p><strong>Ein Nein braucht keine Erklärung.</strong><br>Fragt nach, respektiert eure Grenzen und macht jederzeit eine Pause.</p></div>
+      </section>
+
+      <section id="einstellungen" class="page" hidden>
+        <div class="page-header"><div class="overline">GANZ NACH EUREN REGELN</div><h1>Dein Spiel<span class="accent">.</span></h1><p>Wähle, was sich für euch richtig anfühlt.</p></div>
+        <div class="panel"><div class="panel-title"><span>01</span><div><h2>Spielmodus</h2><p>Wer ist heute dabei?</p></div></div>
+          <label for="mode">Modus</label><select id="mode"><option value="solo">Einzelspielermodus</option><option value="duo">Zwei Spieler</option><option value="gruppe">Mehrere Spieler</option></select>
+          <label for="players">Namen <span class="muted">(durch Komma getrennt)</span></label><input id="players" placeholder="z. B. Alex, Sam" maxlength="200"><small id="player-hint" class="field-help"></small>
+        </div>
+        <div class="panel"><div class="panel-title"><span>02</span><div><h2>Intensität</h2><p>Wähle eine oder mehrere Stufen.</p></div></div><div id="levels" class="filter-grid"></div></div>
+        <div class="panel"><div class="panel-title"><span>03</span><div><h2>Kategorien</h2><p>Nur aktivierte Kategorien werden gespielt.</p></div></div><div id="categories" class="filter-list"></div></div>
+        <div class="panel"><div class="panel-title"><span>04</span><div><h2>Eigene Aufgabe</h2><p>Ergänze eure persönlichen Ideen.</p></div></div>
+          <form id="task-form">
+            <label for="custom-title">Titel</label><input id="custom-title" maxlength="80" required>
+            <label for="custom-description">Beschreibung</label><textarea id="custom-description" maxlength="500" rows="3" required></textarea>
+            <label for="custom-category">Kategorie</label><select id="custom-category"></select>
+            <div class="form-row"><div><label for="custom-level">Level</label><select id="custom-level"></select></div><div><label for="custom-type">Typ</label><select id="custom-type"><option value="wahrheit">Wahrheit</option><option value="pflicht">Pflicht</option><option value="action">Action</option></select></div></div>
+            <button class="secondary wide" type="submit">Aufgabe hinzufügen +</button><div id="form-status" role="status" class="field-help"></div>
+          </form>
+          <div id="custom-list"></div>
+        </div>
+      </section>
+
+      <section id="sammlung" class="page" hidden>
+        <div class="page-header"><div class="overline">FÜR SPÄTER FESTGEHALTEN</div><h1>Deine Sammlung<span class="accent">.</span></h1><p>Lieblingsmomente und euer bisheriger Verlauf.</p></div>
+        <div class="panel"><div class="panel-title"><span>♡</span><div><h2>Favoriten</h2><p>Aufgaben, die dir gefallen.</p></div></div><div id="favorites-list"></div></div>
+        <div class="panel"><div class="panel-title"><span>↺</span><div><h2>Verlauf</h2><p>Die zuletzt gezogenen Aufgaben.</p></div></div><div id="history-list"></div><button id="clear-history" class="text-button">Verlauf löschen</button></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <a href="#start" data-page="start"><span>⌂</span>Start</a><a href="#spiel" data-page="spiel"><span>✦</span>Spielen</a><a href="#einstellungen" data-page="einstellungen"><span>☷</span>Mein Spiel</a><a href="#sammlung" data-page="sammlung"><span>♡</span>Sammlung</a>
+    </nav>
+  </div>
+  <dialog id="age-dialog"><div class="dialog-icon">✦</div><div class="overline">SCHÖN, DASS DU DA BIST</div><h2>Bevor es losgeht<span class="accent">.</span></h2><p>Dieses Spiel richtet sich ausschließlich an Erwachsene ab 18 Jahren. Spielt freiwillig, respektvoll und nur mit gegenseitigem Einverständnis.</p><button id="confirm-age" class="primary wide">Ich bin mindestens 18 Jahre alt</button><p class="dialog-foot">Grenzen respektieren. Jederzeit aussetzen.</p></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
